@@ -68,6 +68,15 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
 
+  nitro: {
+    // Vercel の関数では pinia(CJS)が require('vue') した際に ESM の vue/index.mjs に
+    // 解決され ERR_REQUIRE_ESM になるため、pinia をバンドルに取り込む。
+    // nft が vue の CJS エントリ(index.js, dist/)をトレースするようになれば外せる。
+    externals: {
+      inline: ['pinia'],
+    },
+  },
+
   runtimeConfig: {
     apiBaseUrl: 'http://localhost:8000/api',
     public: {
