@@ -1,0 +1,32 @@
+version: 2
+
+registries:
+  fontawesome:
+    type: npm-registry
+    url: https://npm.fontawesome.com
+    # Must be registered as a Dependabot secret (separate from Actions secrets)
+    token: ${{secrets.FONTAWESOME_TOKEN}}
+
+updates:
+  # "npm" ecosystem covers pnpm
+  - package-ecosystem: npm
+    directory: /
+    registries:
+      - fontawesome
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: Asia/Tokyo
+    # Group minor/patch updates to keep the PR count low; majors stay individual
+    groups:
+      production-dependencies:
+        dependency-type: production
+        update-types:
+          - minor
+          - patch
+      development-dependencies:
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
